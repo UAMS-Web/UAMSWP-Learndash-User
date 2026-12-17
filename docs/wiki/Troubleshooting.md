@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Written against v0.3.0.
-
 - [An editor lacks LearnDash capabilities after activation](#an-editor-lacks-learndash-capabilities-after-activation)
 - [An editor lost the settings screens or the user list](#an-editor-lost-the-settings-screens-or-the-user-list)
 - [Capabilities remain after deactivation](#capabilities-remain-after-deactivation)
