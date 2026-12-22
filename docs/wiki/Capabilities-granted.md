@@ -1,7 +1,5 @@
 # Capabilities granted
 
-Written against v0.3.0.
-
 On activation the plugin adds 59 capabilities to the Editor role. They are LearnDash's own capability names, so an editor can work with courses, groups, reports, assignments, essays and quizzes without holding the Administrator role. The list lives in `uamsld_add_roles()` in `includes/uamswp-learndash-user.php`, and deactivation removes the same set (see [Activation, upgrade and deactivation](Activation-upgrade-and-deactivation.md)).
 
 **Note:** the plugin does not check that LearnDash is active. It writes capability names to the Editor role whether or not LearnDash is installed, and the capabilities have an effect only where LearnDash registers the matching screens.
