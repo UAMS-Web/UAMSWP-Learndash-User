@@ -5,7 +5,7 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
 # carry a copy that drifts. The call switches on the two jobs only a plugin runs
-# (`floor-lint`, `download-archive`), runs on Linux only, runs mutation testing over the
+# (`floor-lint`, `download-archive`), runs the unit tests on Linux, Windows and macOS, runs mutation testing over the
 # plugin's first-party PHP through `composer mutate`, and runs the plugin's unit suite through
 # the chain's default command, `composer test`, so the chain also checks the skipped-test count
 # against `tests/skip-baseline.json` and the slowest test class. `phpcs` stays off: this plugin
@@ -57,7 +57,9 @@ jobs:
     # only when the pin moves. The plugin inputs arrived in v0.9.0 (UAMS-Web/uams-ci-workflows#21).
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       # Where the `mutate-ignore` job looks for `@pest-mutate-ignore` markers: the same files as
       # `mutate-paths`, because the plugin's one marker is in the main plugin file.
       mutate-ignore-paths: includes uamswp-learndash-user.php
