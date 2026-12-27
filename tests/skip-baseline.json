@@ -1,0 +1,15 @@
+{
+    "_comment": [
+        "The number of skipped tests the suite is known to produce.",
+        "The shared CI chain fails a run that skips more, so a run that tested less than it should cannot read as a pass.",
+        "Raise a number only when the new skip is correct, and say why in the pull request."
+    ],
+    "bands": {
+        "suite": {
+            "expected": 0,
+            "why": "No test skips. Every test in tests/Unit runs.",
+            "owner": "@joshdaugherty",
+            "review": "2027-01-27"
+        }
+    }
+}
