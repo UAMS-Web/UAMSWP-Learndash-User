@@ -56,7 +56,9 @@ jobs:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
       linux-only: true
-      mutate-ignore-paths: includes
+      # Where the `mutate-ignore` job looks for `@pest-mutate-ignore` markers: the same files as
+      # `mutate-paths`, because the plugin's one marker is in the main plugin file.
+      mutate-ignore-paths: includes uamswp-learndash-user.php
       # First-party PHP the `mutate` job selects changed files from: the plugin's classes and
       # the main plugin file. The chain's default, `src`, does not exist here.
       mutate-paths: includes uamswp-learndash-user.php
