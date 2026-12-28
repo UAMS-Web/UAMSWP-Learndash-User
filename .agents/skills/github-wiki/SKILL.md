@@ -122,13 +122,13 @@ These patterns come from the example wikis that read well (NullAway, Sniffnet) a
 `scripts/check-wiki-current.mjs` (UAMS-Web/uams-claude-skills#910) fails a publish run when the wiki is behind the release or still holds template text. It reads `docs/wiki/_Footer.md` for the release line, and fails when the footer:
 
 - is missing, has no `Written against` line (`Written against vX.Y.Z.`, or ``Written against the unreleased `main` branch.``), or has more than one;
-- names a version whose major.minor is older than the release, so a patch release forces no edit;
+- names a version whose major.minor is older than the release, so a patch release forces no edit (a four-segment `vX.Y.Z.W`, which a fork versioning under its upstream release uses, is read whole in `--release`, `--tags` and the footer, and compared the same way: UAMS-Web/uams-claude-skills#1108);
 - names a version that no release in the repository carries.
 
 It reads every other `.md` page except those whose names start with `_` (the sidebar), and fails when a page:
 
 - carries a `Written against` line of its own, in any form (a pre-release, italic or quoted copy counts), naming the footer and saying to remove the line from the page (UAMS-Web/uams-claude-skills#1105), so the duplicate cannot come back;
-- holds the template's placeholder text (`Replace this ...`, or the template's name).
+- holds the template's placeholder text (`Replace this ...`, or the template's name). The one exception is `UAMS-Web/wordpress-plugin-template`, whose `Replace this ...` instruction is written for the repositories created from it, so the check accepts it there; it reads which repository it is in from the `origin` remote (UAMS-Web/uams-claude-skills#1203).
 
 The sidebar fails the first of those too, since it also shows on every page.
 
