@@ -1,7 +1,5 @@
 # Activation, upgrade and deactivation
 
-Written against v0.3.0.
-
 The plugin has no settings screen. It changes the Editor role's capabilities at three points: when it is activated, when a site that already has it active loads an updated copy, and when it is deactivated. Each change is made on the site where it runs, because roles are stored per site.
 
 - [Activation](#activation)
